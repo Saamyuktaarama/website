@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beautiful  Site</title>
+  <meta name="description" content="An attractive single-file static website using HTML, CSS and JavaScript" />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.7);
+      --accent1: #6EE7B7;
+      --accent2: #60A5FA;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #081026 100%);color:white}
+
+    /* Page layout */
+    header{position:sticky;top:12px;z-index:40;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter: blur(6px);}
+    .navWrap{max-width:1100px;margin:0 auto;width:100%;display:flex;align-items:center;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#052;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    nav{display:flex;gap:16px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    .nav a:hover{color:white;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))}
+
+    .hero{max-width:1100px;margin:56px auto 20px;padding:36px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#012; font-weight:700;margin-bottom:12px}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.02;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .ctaRow{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#052;font-weight:700;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+    /* right column mockup */
+    .mockup{height:360px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);display:flex;flex-direction:column}
+    .mockup .top{height:44px;display:flex;align-items:center;gap:8px;padding:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2)}
+    .screen{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px}
+    .tile{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .tile h4{margin:0;font-size:14px}
+    .tile p{margin:0;color:var(--muted);font-size:13px}
+
+    /* features */
+    .features{max-width:1100px;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .feature h3{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* gallery */
+    .gallery{max-width:1100px;margin:26px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .photo{height:140px;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;transform:scale(1);transition:transform .35s ease,filter .35s ease}
+    .photo:hover{transform:scale(1.04)}
+
+    /* contact */
+    .contact{max-width:1100px;margin:26px auto;padding:18px;border-radius:12px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:white}
+    textarea{grid-column:1/-1;min-height:120px}
+
+    footer{max-width:1100px;margin:26px auto;padding:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+      .mobile-toggle{display:block}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+    }
+
+    /* subtle animations */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    .mobile-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px}
+    .mobile-menu{position:fixed;right:18px;top:70px;background:var(--glass);padding:12px;border-radius:12px;backdrop-filter: blur(8px);display:none;flex-direction:column;gap:8px}
+    .mobile-menu.show{display:flex}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navWrap">
+      <div class="brand">
+        <div class="logo">💫</div>
+        <div>
+          <div style="font-size:15px">Stellar</div>
+          <small style="color:var(--muted)">beautiful by design</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <button class="mobile-toggle" id="mobileBtn">☰</button>
+        <button class="btn" id="themeBtn">Toggle</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card reveal">
+      <div>
+        <div class="eyebrow">New • Ready-made</div>
+        <h1>Make your website stand out with clean modern design</h1>
+        <p class="lead">A lightweight, responsive one-page template built with plain HTML, CSS and JavaScript. Easy to edit, fast to load and pleasing to the eye.</p>
+        <div class="ctaRow">
+          <button class="btn" onclick="scrollToId('contact')">Get Started</button>
+          <button class="btn ghost" onclick="showToast('Preview mode — customize the template!')">Live Preview</button>
+        </div>
+        <div style="height:18px"></div>
+        <div style="display:flex;gap:10px">
+          <div class="card" style="display:flex;gap:12px;align-items:center">
+            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center">⚡</div>
+            <div>
+              <div style="font-weight:700">Fast</div>
+              <div style="color:var(--muted)">Optimized for performance</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;gap:12px;align-items:center">
+            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center">🎨</div>
+            <div>
+              <div style="font-weight:700">Customizable</div>
+              <div style="color:var(--muted)">Change colors, fonts and layout</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="mockup">
+          <div class="top">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <div class="screen">
+            <div class="tile">
+              <h4>Dashboard</h4>
+              <p>Quick stats & recent activity.</p>
+            </div>
+            <div class="tile">
+              <h4>Design</h4>
+              <p>Beautiful components ready to use.</p>
+            </div>
+            <div class="tile">
+              <h4>Settings</h4>
+              <p>Theme, accessibility & more.</p>
+            </div>
+            <div class="tile">
+              <h4>Support</h4>
+              <p>Documentation & help center.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="features">
+      <div class="feature reveal card">
+        <h3>Responsive</h3>
+        <p>Looks great on phones, tablets and desktops — built with fluid layouts and breakpoints.</p>
+      </div>
+      <div class="feature reveal card">
+        <h3>Reusable</h3>
+        <p>Well-structured components that you can copy-paste into other projects.</p>
+      </div>
+      <div class="feature reveal card">
+        <h3>Accessible</h3>
+        <p>High contrast, large touch targets and semantic markup to help everyone.</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <div class="photo reveal" style="background-image:url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=60')"></div>
+      <div class="photo reveal" style="background-image:url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=60')"></div>
+      <div class="photo reveal" style="background-image:url('https://images.unsplash.com/photo-1491895200222-0fc4a4c3f0f8?auto=format&fit=crop&w=800&q=60')"></div>
+      <div class="photo reveal" style="background-image:url('https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=800&q=60')"></div>
+    </section>
+
+    <section id="contact" class="contact card reveal">
+      <h2>Contact us</h2>
+      <p style="color:var(--muted)">Want this template customized? Send a message — this form is demo-only.</p>
+      <form onsubmit="event.preventDefault();showToast('Thanks — message received (demo)!')">
+        <input placeholder="Your name" required />
+        <input placeholder="Email or phone" required />
+        <textarea placeholder="Tell us about your project"></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Stellar • Crafted with care</div>
+    <div style="color:var(--muted)">Made with HTML • CSS • JS</div>
+  </footer>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <script>
+    // small helpers
+    const reveal = ()=>{document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top < window.innerHeight - 60){el.classList.add('visible')} })}
+    window.addEventListener('scroll', reveal);window.addEventListener('load', ()=>{reveal();document.getElementById('year').textContent=new Date().getFullYear()});
+
+    // mobile menu toggle
+    const mobileBtn=document.getElementById('mobileBtn');const mobileMenu=document.getElementById('mobileMenu');mobileBtn.addEventListener('click',()=>mobileMenu.classList.toggle('show'));
+
+    // small toast for demos
+    function showToast(msg){const t=document.createElement('div');t.textContent=msg;Object.assign(t.style,{position:'fixed',right:'18px',bottom:'18px',padding:'10px 14px',background:'rgba(0,0,0,0.7)',borderRadius:'10px',color:'white',zIndex:9999});document.body.appendChild(t);setTimeout(()=>t.style.opacity='0',1800);setTimeout(()=>t.remove(),2300)}
+
+    // scroll to id
+    function scrollToId(id){document.querySelector('#'+id).scrollIntoView({behavior:'smooth'})}
+
+    // theme toggle: simple inversion (demo)
+    document.getElementById('themeBtn').addEventListener('click',()=>{
+      if(document.documentElement.style.getPropertyValue('--bg')===''){
+        document.documentElement.style.setProperty('--bg','#f6f9ff');document.documentElement.style.setProperty('--card','rgba(2,6,23,0.04)');document.documentElement.style.setProperty('--muted','rgba(2,6,23,0.7)');document.documentElement.style.setProperty('--glass','rgba(0,0,0,0.03)');document.body.style.color='#042';
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');document.documentElement.style.setProperty('--card','rgba(255,255,255,0.04)');document.documentElement.style.setProperty('--muted','rgba(255,255,255,0.7)');document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.06)');document.body.style.color='white';
+      }
+    });
+  </script>
+</body>
+</html>
